@@ -19,11 +19,11 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.65.0",
-    "eslint": "^10.14.0",
-    "eslint-config-prettier": "^10.1.8",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
     "eslint-plugin-vue": "^10.12.1",
     "globals": "^17.14.0",
-    "npm-run-all2": "^9.0.4",
-    "prettier": "^3.10.0"
+    "npm-run-all2": "^9.1.0",
+    "prettier": "^3.10.1"
   }
 }
