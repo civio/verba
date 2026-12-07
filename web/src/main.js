@@ -22,15 +22,21 @@ window.router = createRouter({
       name: 'search',
       component: Search,
     },
+    // Nested, so the Programmes menu link stays active on a programme's page
     {
       path: '/programmes',
-      name: 'programmes',
-      component: ProgrammeList,
-    },
-    {
-      path: '/programmes/:id',
-      name: 'programme-details',
-      component: Programme,
+      children: [
+        {
+          path: '',
+          name: 'programmes',
+          component: ProgrammeList,
+        },
+        {
+          path: ':id',
+          name: 'programme-details',
+          component: Programme,
+        },
+      ],
     },
     {
       path: '/about',
