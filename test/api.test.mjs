@@ -59,7 +59,7 @@ test('search returns matching captions', async () => {
     },
     {
       id: 'T7RVppgBM2NOkfORNwvu',
-      link: 'https://www.rtve.es/v/16558051/?t=00h00m54s',
+      link: 'https://www.rtve.es/v/16558051/?t=54',
       content: 'Apagón eléctrico masivo en la península ibérica.\n',
       time_start: 54,
       time_end: 57,
@@ -143,9 +143,9 @@ test('search results can be downloaded as CSV', async () => {
   const lines = (await response.text()).trim().split(/\r?\n/)
   assert.deepEqual(lines, [
     'id,link,content,start_time,end_time,programme_id,programme_date',
-    '"UrRVppgBM2NOkfORNw_u","https://www.rtve.es/v/16558051/?t=02h39m39s","Es el caso de la planta de Seat, en Martorell, y la de Ebro, en la Zona Franca de Barcelona.",9579,9580,16558051,"2025-04-28T14:30:00+00:00"',
-    '"7ZsrR5gBM2NOkfORo0mO","http://rtve.es/v/3507956?t=00h43m35s","Hoy seguimos pendientes del Ebro y su caudal.",2615,2618,3507956,"2016-03-02T21:00:00+00:00"',
-    '"85srR5gBM2NOkfORo0mO","http://rtve.es/v/3507956?t=00h44m42s","Esta es la imagen del Ebro a su paso por Zaragoza hace solo unos minutos.",2682,2685,3507956,"2016-03-02T21:00:00+00:00"',
+    '"UrRVppgBM2NOkfORNw_u","https://www.rtve.es/v/16558051/?t=9579","Es el caso de la planta de Seat, en Martorell, y la de Ebro, en la Zona Franca de Barcelona.",9579,9580,16558051,"2025-04-28T14:30:00+00:00"',
+    '"7ZsrR5gBM2NOkfORo0mO","http://rtve.es/v/3507956?t=2615","Hoy seguimos pendientes del Ebro y su caudal.",2615,2618,3507956,"2016-03-02T21:00:00+00:00"',
+    '"85srR5gBM2NOkfORo0mO","http://rtve.es/v/3507956?t=2682","Esta es la imagen del Ebro a su paso por Zaragoza hace solo unos minutos.",2682,2685,3507956,"2016-03-02T21:00:00+00:00"',
   ])
 })
 
@@ -212,7 +212,7 @@ test('programme transcription returns all its captions in order', async () => {
   )
   assert.deepEqual(data[0], {
     id: '7K8yR5gBM2NOkfOR26At',
-    link: 'http://rtve.es/v/3022728?t=00h00m13s',
+    link: 'http://rtve.es/v/3022728?t=13',
     content: 'En Zaragoza siguen en alerta por la crecida del Ebro.\n',
     time_start: 13,
     time_end: 17,

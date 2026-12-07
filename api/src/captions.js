@@ -70,7 +70,12 @@ export default class Captions {
   mapResult(d) {
     return {
       id: d._id,
-      link: d._source.url,
+      // Captions loaded before December 2026 have ?t=00h08m30s, which RTVE's
+      // player stopped understanding: it wants seconds, as newer ones have
+      link: d._source.url.replace(
+        /\?t=.*$/,
+        `?t=${Math.floor(d._source.start)}`
+      ),
       content: d._source.text,
       time_start: Math.floor(d._source.start),
       time_end: Math.ceil(d._source.end),
