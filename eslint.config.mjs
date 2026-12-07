@@ -9,7 +9,7 @@ export default [
     ignores: ['**/dist/', 'test/.dist/', 'test-results/', 'playwright-report/'],
   },
   js.configs.recommended,
-  ...vue.configs['flat/vue2-recommended'],
+  ...vue.configs['flat/recommended'],
   prettier,
   // Page components like About or Search are fine as they are
   { rules: { 'vue/multi-word-component-names': 'off' } },

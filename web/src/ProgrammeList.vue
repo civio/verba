@@ -39,7 +39,7 @@
             class="nav-link verba-film-item"
           >
             <figure class="programme-img">
-              <img :src="programme | imageURL" />
+              <img :src="$filters.imageURL(programme)" />
             </figure>
             <span class="strip-aside">{{ programme.title }}</span>
           </router-link>
@@ -62,7 +62,7 @@
 </template>
 
 <script>
-import Vue from 'vue'
+import { verbaAPI } from './verba-api.js'
 
 export default {
   data() {
@@ -104,7 +104,7 @@ export default {
   },
 
   mounted() {
-    Vue.verbaAPI('fetchProgrammeList', null, response => {
+    verbaAPI('fetchProgrammeList', null, response => {
       this.inc = this.limit
       this.programmeList = response.data
       // Open on the month of the latest programme, not today's: on the first

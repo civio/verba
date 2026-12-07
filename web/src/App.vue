@@ -53,12 +53,9 @@
           <div id="navbarSupportedContent" class="verba-nav-pages">
             <ul class="verba-navbar-list">
               <li class="verba-nav-item">
-                <router-link
-                  :to="{ name: 'search' }"
-                  exact
-                  class="verba-nav-link"
-                  >{{ $t('header.search') }}</router-link
-                >
+                <router-link :to="{ name: 'search' }" class="verba-nav-link">{{
+                  $t('header.search')
+                }}</router-link>
               </li>
               <li class="verba-nav-item">
                 <router-link

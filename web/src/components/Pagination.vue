@@ -43,6 +43,7 @@ export default {
       default: 0,
     },
   },
+  emits: ['change'],
   computed: {
     pages: function () {
       return this.size <= 10

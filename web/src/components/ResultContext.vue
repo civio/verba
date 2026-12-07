@@ -22,7 +22,7 @@
         <div class="modal-body">
           <div v-if="resultContext">
             <p v-for="(item, key) in resultContext" :key="key">
-              {{ item.time_start | formatTime }}:
+              {{ $filters.formatTime(item.time_start) }}:
               <span v-html="highlight(item.content)"></span>
             </p>
 
@@ -41,9 +41,9 @@
 </template>
 
 <script>
-import Vue from 'vue'
 import moment from 'moment'
 import { mapActions, mapState } from 'vuex'
+import { verbaAPI } from '../verba-api.js'
 
 export default {
   name: 'ResultContext',
@@ -61,7 +61,7 @@ export default {
       )}</strong> | TD ${date.substring(
         11,
         13
-      )}h <small>(${this.$options.filters.formatTime(
+      )}h <small>(${this.$filters.formatTime(
         this.currentResult.time_start
       )})</small>`
     },
@@ -94,7 +94,7 @@ export default {
         start_time: this.currentResult.time_start,
         range: 60, // 1 minute context
       }
-      Vue.verbaAPI('fetchContext', params, response => {
+      verbaAPI('fetchContext', params, response => {
         this.resultContext = response.data
       })
     },

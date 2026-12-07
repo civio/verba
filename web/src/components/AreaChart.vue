@@ -74,7 +74,7 @@ export default {
     window.addEventListener('resize', this.onResize)
     this.onResize()
   },
-  beforeDestroy() {
+  beforeUnmount() {
     window.removeEventListener('resize', this.onResize)
   },
   methods: {
@@ -259,11 +259,7 @@ export default {
 
         d3.select('#tooltip')
           .select('#tooltip-mentions')
-          .html(
-            that.$tc('tooltip.mentions', d.y, {
-              mentions: d.y,
-            })
-          )
+          .html(that.$t('tooltip.mentions', { mentions: d.y }, d.y))
 
         d3.select('#tooltip').classed('displayNone', false).call(getTooltipPos)
       })

@@ -1,10 +1,8 @@
-import Vue from 'vue'
-import Vuex from 'vuex'
+import { createStore } from 'vuex'
 import moment from 'moment'
+import { verbaAPI } from './verba-api.js'
 
-Vue.use(Vuex)
-
-export default new Vuex.Store({
+export default createStore({
   state: {
     currentResult: null,
     loading: false,
@@ -16,11 +14,12 @@ export default new Vuex.Store({
   },
   actions: {
     initializeSearchFromURL({ commit }) {
-      commit('setQuery', this.state.route.query.q)
-      if (this.state.route.query.from && this.state.route.query.to) {
+      const query = window.router.currentRoute.value.query
+      commit('setQuery', query.q)
+      if (query.from && query.to) {
         commit('setQueryDate', {
-          from: moment(this.state.route.query.from, 'YYYY-MM-DD'),
-          to: moment(this.state.route.query.to, 'YYYY-MM-DD'),
+          from: moment(query.from, 'YYYY-MM-DD'),
+          to: moment(query.to, 'YYYY-MM-DD'),
         })
       }
       commit('setResultsPage', 0) // clear results page
@@ -69,7 +68,7 @@ export default new Vuex.Store({
       }
       // search request
       state.loading = true
-      Vue.verbaAPI('search', params, response => {
+      verbaAPI('search', params, response => {
         state.results = response.data
         state.loading = false
       })

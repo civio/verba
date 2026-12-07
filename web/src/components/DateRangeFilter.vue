@@ -1,11 +1,14 @@
 <template>
   <div v-show="visible" class="verba-date-picker">
-    <date-range-picker v-model="range" :options="options" />
+    <input ref="input" type="text" />
   </div>
 </template>
 
 <script>
 import moment from 'moment'
+import $ from 'jquery'
+import 'daterangepicker'
+import 'daterangepicker/daterangepicker.css'
 
 export default {
   name: 'DateRangeFilter',
@@ -15,6 +18,7 @@ export default {
       default: false,
     },
   },
+  emits: ['change'],
   data() {
     return {
       range: null,
@@ -76,6 +80,24 @@ export default {
         })
       }
     },
+  },
+  // The jQuery daterangepicker, wrapped by hand: the Vue wrapper we used
+  // (@gravitano/vue-date-range-picker) only works with Vue 2
+  mounted() {
+    const el = $(this.$refs.input)
+    el.daterangepicker(this.options)
+    el.on('apply.daterangepicker', (event, picker) => {
+      this.range = [
+        picker.startDate.format('DD/MM/YYYY'),
+        picker.endDate.format('DD/MM/YYYY'),
+      ]
+    })
+    el.on('cancel.daterangepicker', () => {
+      this.range = []
+    })
+  },
+  beforeUnmount() {
+    $(this.$refs.input).data('daterangepicker')?.remove()
   },
 }
 </script>

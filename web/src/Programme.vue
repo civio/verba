@@ -4,7 +4,7 @@
       <div v-if="content" class="verba-program-transcription">
         <div class="verba-transcript-item">
           <h4>{{ content[0].programme.title }}</h4>
-          <img :src="content[0].programme | imageURL" />
+          <img :src="$filters.imageURL(content[0].programme)" />
           <span
             class="badge badge-secondary video-link"
             @click="onGoToFullVideoBtnClick()"
@@ -13,7 +13,7 @@
         </div>
         <div class="verba-transcript-copy">
           <p v-for="(item, key) in content" :id="item.time_start" :key="key">
-            {{ item.time_start | formatTime }}: {{ item.content }}
+            {{ $filters.formatTime(item.time_start) }}: {{ item.content }}
           </p>
         </div>
       </div>
@@ -22,7 +22,7 @@
 </template>
 
 <script>
-import Vue from 'vue'
+import { verbaAPI } from './verba-api.js'
 
 export default {
   data() {
@@ -34,7 +34,7 @@ export default {
     const params = {
       programme_id: this.$route.params.id,
     }
-    Vue.verbaAPI('fetchProgrammeTranscription', params, response => {
+    verbaAPI('fetchProgrammeTranscription', params, response => {
       this.content = response.data
     })
     // If we're deep-linking into a particular fragment, show that one
