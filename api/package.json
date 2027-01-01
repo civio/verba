@@ -10,7 +10,7 @@
     "serve": "node --env-file-if-exists=.env src/index.js"
   },
   "dependencies": {
-    "@elastic/elasticsearch": "^9.5.1",
+    "@elastic/elasticsearch": "^9.6.1",
     "cors": "^2.8.6",
     "express": "^5.2.1"
   },
