@@ -8,18 +8,18 @@
     "start": "vite"
   },
   "dependencies": {
-    "axios": "^1.22.0",
+    "axios": "^1.23.0",
     "d3": "^7.9.2",
     "daterangepicker": "^3.1.0",
     "jquery": "^3.8.0",
     "moment": "^2.31.0",
-    "vue": "^3.5.47",
-    "vue-i18n": "^11.4.26",
+    "vue": "^3.5.48",
+    "vue-i18n": "^11.7.2",
     "vue-router": "^4.6.5",
     "vuex": "^4.1.0"
   },
   "devDependencies": {
-    "@vitejs/plugin-vue": "^6.1.1",
+    "@vitejs/plugin-vue": "^6.1.2",
     "sass": "^1.108.2",
     "vite": "^7.3.8"
   }
